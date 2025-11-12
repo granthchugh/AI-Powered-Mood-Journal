@@ -1,0 +1,20 @@
+{% extends for "base.html"%}
+{% block title%} Dashboard{% endblock %}
+{% block content%}
+<h2> Your Mood Dashboard</h2>
+<form method="POST" action ="{{url_for('add_entry')}}">
+    <textarea name="journal_entry" rows="4" placeholder ="How are you feeling today?" required></textarea>
+    <button type="submit"> Analyze Mood</button>
+</form>
+{% if emotion%}
+<div class="result">
+    <h3>Detected Emotion:{{emotion}}</h3>
+</div>
+{% endif%}
+<h3>Your past entries</h3>
+<ul>
+    {% for entry in entries %}
+    <li>{{entry.date}}-<strong>{{entry.smotion}}</strong>:{{entry.text}}</li>
+{% endfor %}
+</ul>
+{% endblock %}
